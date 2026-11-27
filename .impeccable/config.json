@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-27T15:26:59.826Z",
+        "reason": "Claude: font carried over unchanged from the user's source HTML; task was a faithful React recreation"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-27T17:29:20.980Z",
+        "reason": "Claude: deliberate choice for a Linear/Stripe/Vercel-style SaaS admin per the brief's named references; personality carried by Inter Tight display, Oswald logo and the quota-meter signature"
+      }
+    ]
+  }
+}

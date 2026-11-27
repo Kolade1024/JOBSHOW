@@ -1,0 +1,6 @@
+node_modules
+dist
+
+# Local tool state
+.claude/settings.local.json
+.impeccable/hook.cache.json
