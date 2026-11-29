@@ -130,3 +130,88 @@ export const Briefcase = make(
   </>,
 );
 export const Sparkle = make(<path d="M12 3.5 13.9 10l6.6 2-6.6 2-1.9 6.5-1.9-6.5-6.6-2 6.6-2z" />);
+
+/* --- Added for the content pages --- */
+export const MapPin = make(
+  <>
+    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+    <circle cx="12" cy="10" r="2.3" />
+  </>,
+);
+export const Phone = make(
+  <path d="M5 4h3.2l1.6 4-2 1.3a10.5 10.5 0 0 0 4.9 4.9l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" />,
+);
+export const Mail = make(
+  <>
+    <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+    <path d="m4 7 8 6 8-6" />
+  </>,
+);
+export const Compass = make(
+  <>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="m15.5 8.5-2 5-5 2 2-5z" />
+  </>,
+);
+export const GraduationCap = make(
+  <>
+    <path d="M2.5 9.5 12 5l9.5 4.5L12 14z" />
+    <path d="M6.5 11.5V16c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2v-4.5M21.5 9.5v5" />
+  </>,
+);
+export const Mic = make(
+  <>
+    <rect x="9" y="3.5" width="6" height="11" rx="3" />
+    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5" />
+  </>,
+);
+export const ClipboardCheck = make(
+  <>
+    <rect x="5" y="4.5" width="14" height="16" rx="2.5" />
+    <path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" />
+  </>,
+);
+export const Play = make(<path d="M8 5.5v13l10.5-6.5z" />);
+export const Video = make(
+  <>
+    <rect x="3" y="6.5" width="12.5" height="11" rx="2.5" />
+    <path d="m15.5 10.5 5.5-3v9l-5.5-3" />
+  </>,
+);
+export const BookOpen = make(
+  <path d="M12 6.5C10 5 7.5 4.5 3.5 4.5v14c4 0 6.5.5 8.5 2 2-1.5 4.5-2 8.5-2v-14c-4 0-6.5.5-8.5 2zM12 6.5v14" />,
+);
+export const Globe = make(
+  <>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z" />
+  </>,
+);
+export const Quote = make(<path d="M9.5 7H6a2 2 0 0 0-2 2v3.5h4.5V17M20 7h-3.5a2 2 0 0 0-2 2v3.5H19V17" />);
+
+/* Social brand marks (filled). */
+function Brand({ d, className = 'size-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className={`shrink-0 ${className}`}>
+      <path d={d} />
+    </svg>
+  );
+}
+export const SOCIAL_ICONS = {
+  linkedin: (p) => (
+    <Brand {...p} d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.75h3.96V21H3zM9.5 9.75h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.64 4.74 6.07V21h-3.95v-5.06c0-1.2-.02-2.76-1.68-2.76-1.69 0-1.95 1.32-1.95 2.67V21H9.5z" />
+  ),
+  instagram: ({ className = 'size-4' } = {}) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false" className={`shrink-0 ${className}`}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+  x: (p) => (
+    <Brand {...p} d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.74H5.58z" />
+  ),
+  tiktok: (p) => (
+    <Brand {...p} d="M16.6 3c.32 2.13 1.65 3.5 3.9 3.65v2.9a7.1 7.1 0 0 1-3.86-1.13v5.94c0 3.6-2.62 5.64-5.48 5.64A5.4 5.4 0 0 1 5.6 14.6c0-3.47 3.05-5.85 6.48-5.35v3a2.42 2.42 0 0 0-3.47 2.29c0 1.4 1.06 2.43 2.48 2.43 1.6 0 2.54-1.07 2.54-2.86V3z" />
+  ),
+};

@@ -1,28 +1,39 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { ROUTES } from '../lib/navigation';
-import { ArrowRight } from './icons';
+import { ArrowRight, Mail, MapPin, Phone, Shield, SOCIAL_ICONS } from './icons';
+import { COMPANY, CONTACT, SOCIALS } from '../data/site';
 import { Button } from './ui';
 
 const GROUPS = [
   {
     title: 'Accelerator',
     links: [
-      ['How it works', ROUTES.home, 'framework-section'],
-      ['Packages', ROUTES.accelerator, 'packages-anchor'],
+      ['How it works', ROUTES.accelerator, 'packages-anchor'],
       ['Enroll', ROUTES.accelerator, 'accelerator-funnel'],
-    ],
-  },
-  {
-    title: 'Clients',
-    links: [
       ['Client portal', ROUTES.portal],
-      ['More services', ROUTES.services],
     ],
   },
   {
-    title: 'Team',
-    links: [['Specialist CMS', ROUTES.cms]],
+    title: 'Services',
+    links: [
+      ['Career services', '/services'],
+      ['Consultation', '/counselling'],
+      ['Book a session', '/book'],
+      ['Academy', '/academy'],
+      ['InterviewAI', '/interview-ai'],
+      ['ExamOS', '/exams'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['About us', '/about'],
+      ['Jobs', '/jobs'],
+      ['For employers', '/be-an-employer'],
+      ['Blog', '/articles'],
+      ['Contact', '/contact'],
+    ],
   },
 ];
 
@@ -69,6 +80,24 @@ export default function Footer() {
             >
               Apply for the Accelerator <ArrowRight />
             </Button>
+            <ul className="mt-6 flex gap-2" aria-label="JobShow on social media">
+              {SOCIALS.map((so) => {
+                const IconC = SOCIAL_ICONS[so.id];
+                return (
+                  <li key={so.id}>
+                    <a
+                      href={so.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={so.label}
+                      className="inline-flex size-9 items-center justify-center rounded-lg text-ink-2 transition-colors duration-150 hover:bg-ink/[0.05] hover:text-ink"
+                    >
+                      <IconC />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           {GROUPS.map((g) => (
@@ -91,9 +120,44 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col justify-between gap-1 border-t border-line pt-6 text-[13px] text-ink-2 sm:flex-row">
-          <span>&copy; 2026 jobshowint.com</span>
-          <span>Confirmed interviews, not more applications.</span>
+        {/* Licence trust strip: registered entity + state licence */}
+        <div className="mt-14 grid gap-6 rounded-xl bg-surface p-5 shadow-card sm:p-6 md:grid-cols-[1.2fr_1fr] md:items-center">
+          <div className="flex items-start gap-4">
+            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
+              <Shield className="size-[22px]" />
+            </span>
+            <div>
+              <p className="text-[15px] font-semibold text-ink">{COMPANY.legalName}</p>
+              <p className="mt-0.5 text-[14px] text-ink">{COMPANY.licenceType}</p>
+              <p className="tabular mt-0.5 text-[13.5px] text-ink-2">NJ Agency Licence No. {COMPANY.licenceNo}</p>
+            </div>
+          </div>
+          <address className="space-y-1.5 border-t border-line pt-5 text-[13.5px] not-italic text-ink-2 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+            <p className="flex items-start gap-2">
+              <MapPin className="mt-0.5 size-4 shrink-0" /> {CONTACT.address}
+            </p>
+            <p className="flex items-center gap-2">
+              <Mail className="size-4 shrink-0" />
+              <a href={`mailto:${CONTACT.email}`} className="break-all transition-colors hover:text-ink">
+                {CONTACT.email}
+              </a>
+            </p>
+            <p className="flex items-center gap-2">
+              <Phone className="size-4 shrink-0" />
+              <a href={CONTACT.phoneHref} className="tabular transition-colors hover:text-ink">
+                {CONTACT.phone}
+              </a>
+            </p>
+          </address>
+        </div>
+
+        <div className="mt-8 flex flex-col justify-between gap-3 border-t border-line pt-6 text-[13px] text-ink-2 sm:flex-row sm:items-center">
+          <span>&copy; 2026 {COMPANY.legalName}</span>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link to="/terms" className="hover:text-ink">Terms of service</Link>
+            <Link to="/refund" className="hover:text-ink">Refund policy</Link>
+            <Link to={ROUTES.cms} className="hover:text-ink">Specialist login</Link>
+          </nav>
         </div>
       </div>
 

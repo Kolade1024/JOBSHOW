@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { PACKAGES, PACKAGE_SELECT_ORDER, getPackage, packageLabel } from '../data/packages';
+import { ACCELERATOR_STEPS, PACKAGES, PACKAGE_SELECT_ORDER, formatPrice, getPackage, packageLabel } from '../data/packages';
 import { useClients } from '../context/ClientsContext';
 import { useToast } from '../context/ToastContext';
 import { ROUTES, scrollBehavior, useGo } from '../lib/navigation';
@@ -24,7 +24,7 @@ function PackageCard({ pkg, selected, onSelect }) {
         {pkg.featured ? <Badge tone="accent">{pkg.badge}</Badge> : <Badge>{pkg.badge}</Badge>}
       </div>
       <p className="mt-5 flex items-baseline gap-1.5">
-        <span className="display tabular text-[40px] font-semibold leading-none text-ink">${pkg.price}</span>
+        <span className="display tabular text-[40px] font-semibold leading-none text-ink">{formatPrice(pkg.price)}</span>
         <span className="text-[13.5px] text-ink-2">one-time</span>
       </p>
       <p className="mt-3 text-[14px] leading-relaxed text-ink-2">{pkg.description}</p>
@@ -41,13 +41,13 @@ function PackageCard({ pkg, selected, onSelect }) {
       <Button
         variant={selected || pkg.featured ? 'primary' : 'secondary'}
         size="lg"
-        aria-pressed={selected}
+        aria-pressed={PACKAGES.length > 1 ? selected : undefined}
         onClick={() => onSelect(pkg.id)}
         className="mt-8 w-full"
       >
         {selected ? (
           <>
-            <Check strokeWidth={2} /> Selected
+            Start my job search <ArrowRight />
           </>
         ) : (
           `Choose ${pkg.name}`
@@ -185,9 +185,9 @@ function EnrollmentFunnel({ step, setStep, packageId, setPackageId }) {
     <Card className="p-5 sm:p-8">
       <div className="mb-6 flex items-center justify-between gap-3 rounded-lg bg-subtle/70 px-3.5 py-2.5 text-[13.5px]">
         <p className="min-w-0 truncate text-ink-2">
-          <span className="font-medium text-ink">{pkg.name}</span> · ${pkg.price} · {pkg.quota} guaranteed interviews
+          <span className="font-medium text-ink">{pkg.name}</span> · {formatPrice(pkg.price)} · until {pkg.quota} interviews
         </p>
-        <Button
+        {PACKAGES.length > 1 && <Button
           variant="link"
           size="sm"
           className="shrink-0 text-[13px]"
@@ -196,7 +196,7 @@ function EnrollmentFunnel({ step, setStep, packageId, setPackageId }) {
           }
         >
           Change
-        </Button>
+        </Button>}
       </div>
       <Stepper step={step} onStep={setStep} />
 
@@ -250,7 +250,7 @@ function EnrollmentFunnel({ step, setStep, packageId, setPackageId }) {
 
       {step === 2 && (
         <form key="s2" onSubmit={(e) => (e.preventDefault(), setStep(3))} className="animate-step-in space-y-5">
-          <SelectField label="Package" value={packageId} onChange={(e) => setPackageId(e.target.value)}>
+          {PACKAGES.length > 1 && <SelectField label="Package" value={packageId} onChange={(e) => setPackageId(e.target.value)}>
             {PACKAGE_SELECT_ORDER.map((id) => {
               const p = getPackage(id);
               return (
@@ -259,7 +259,7 @@ function EnrollmentFunnel({ step, setStep, packageId, setPackageId }) {
                 </option>
               );
             })}
-          </SelectField>
+          </SelectField>}
 
           <fieldset className="space-y-3.5 rounded-xl bg-subtle/70 p-4 sm:p-5">
             <legend className="sr-only">Service agreement</legend>
@@ -322,7 +322,7 @@ function EnrollmentFunnel({ step, setStep, packageId, setPackageId }) {
             </SummaryRow>
             <div className="flex items-baseline justify-between py-3.5">
               <span className="text-[13.5px] font-medium text-ink">Total due today</span>
-              <span className="display tabular text-[24px] font-semibold text-ink">${pkg.price}.00</span>
+              <span className="display tabular text-[24px] font-semibold text-ink">{formatPrice(pkg.price)}</span>
             </div>
           </div>
 
@@ -343,7 +343,7 @@ function EnrollmentFunnel({ step, setStep, packageId, setPackageId }) {
               <ArrowLeft /> Back
             </Button>
             <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
-              <Lock /> Pay ${pkg.price} and enroll
+              <Lock /> Pay {formatPrice(pkg.price)} and enroll
             </Button>
           </div>
         </form>
@@ -356,8 +356,8 @@ function EnrollmentFunnel({ step, setStep, packageId, setPackageId }) {
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 const ASSURANCES = [
-  { icon: Clock, title: 'Paired within 24 hours', body: 'New enrollments go straight to our team for specialist assignment.' },
-  { icon: Target, title: 'Interview guarantee', body: 'We keep applying, free of charge, until your interview quota is met.' },
+  { icon: Clock, title: 'Resume in 2 business days', body: 'A Resume Specialist revamps and ATS-optimises your resume first.' },
+  { icon: Target, title: 'Runs until 3 interviews', body: 'We keep applying every weekday until you reach three interviews.' },
   { icon: Shield, title: 'Strictly confidential', body: 'Your files are encrypted and only used for roles you approve.' },
 ];
 
@@ -367,28 +367,47 @@ export default function Accelerator() {
   const { state } = useLocation();
   // A package chosen elsewhere (e.g. the home page) arrives preselected.
   const [packageId, setPackageId] = useState(() =>
-    PACKAGES.some((p) => p.id === state?.packageId) ? state.packageId : 'career',
+    PACKAGES.some((p) => p.id === state?.packageId) ? state.packageId : PACKAGES[0].id,
   );
 
   const selectPackage = (id) => {
     setPackageId(id);
     setStep(1);
     document.getElementById('accelerator-funnel')?.scrollIntoView({ behavior: scrollBehavior() });
-    showToast(`Selected ${packageLabel(getPackage(id))}.`);
+    if (PACKAGES.length > 1) showToast(`Selected ${packageLabel(getPackage(id))}.`);
   };
 
   return (
     <>
-      <PageIntro tag="Flagship program" title="The Interview Accelerator">
-        Pick a package, then enroll in three short steps. Your specialist and Client Portal go live as soon as you
-        finish.
+      <PageIntro tag="Job Application Accelerator" title="Stop applying. Start interviewing.">
+        We optimise your resume, then a dedicated specialist applies to jobs on your behalf every weekday until
+        you’ve landed three interviews. Account and career assessment are free.
       </PageIntro>
 
-      <section id="packages-anchor" aria-label="Packages" className="scroll-mt-20 px-5 pb-20 sm:px-8 sm:pb-24">
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-3">
-          {PACKAGES.map((pkg) => (
-            <PackageCard key={pkg.id} pkg={pkg} selected={pkg.id === packageId} onSelect={selectPackage} />
-          ))}
+      <section id="packages-anchor" aria-label="How it works and pricing" className="scroll-mt-20 px-5 pb-20 sm:px-8 sm:pb-24">
+        <div className="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[1.15fr_1fr]">
+          <div>
+            <h2 className="text-[17px] font-semibold text-ink">How it works</h2>
+            <p className="mt-1 text-[14px] text-ink-2">Five steps from signup to interviews.</p>
+            <ol className="mt-6 space-y-5">
+              {ACCELERATOR_STEPS.map(([title, body], i) => (
+                <li key={title} className="flex gap-4">
+                  <span className="tabular inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-ink text-[12.5px] font-semibold text-white">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="text-[15px] font-semibold text-ink">{title}</p>
+                    <p className="mt-0.5 text-[14px] leading-relaxed text-ink-2">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="md:sticky md:top-24">
+            {PACKAGES.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} selected={pkg.id === packageId} onSelect={selectPackage} />
+            ))}
+          </div>
         </div>
       </section>
 

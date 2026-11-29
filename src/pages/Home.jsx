@@ -1,10 +1,11 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { CASE_STUDIES } from '../data/caseStudies';
-import { PACKAGES } from '../data/packages';
+import { PACKAGES, formatPrice } from '../data/packages';
+import { FaqList } from '../components/Faq';
 import { ROUTES } from '../lib/navigation';
 import Tabs from '../components/Tabs';
-import { ArrowRight, Calendar, Check, Plus } from '../components/icons';
-import { Avatar, Badge, Button, Card, Eyebrow, QuotaMeter, cx } from '../components/ui';
+import { ArrowRight, Calendar, Check } from '../components/icons';
+import { Avatar, Badge, Button, Card, Eyebrow, cx } from '../components/ui';
 
 const FUNNEL = { anchor: 'accelerator-funnel' };
 
@@ -415,53 +416,51 @@ function Testimonials() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Packages                                                            */
+/* Pricing: the single Accelerator package                             */
 /* ------------------------------------------------------------------ */
 function Packages() {
+  const pkg = PACKAGES[0];
   return (
     <section className="border-t border-line px-5 py-20 sm:px-8 sm:py-28">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-4xl">
         <div className="mx-auto mb-12 max-w-xl text-center">
-          <Eyebrow className="mb-4">Packages</Eyebrow>
+          <Eyebrow className="mb-4">Pricing</Eyebrow>
           <h2 className="display text-[32px] font-semibold leading-[1.08] text-ink sm:text-[44px]">
-            One payment. Guaranteed interviews.
+            One price. One goal.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
-            Pick how many interviews you want. We keep applying until you get them.
+            No retainers, no monthly billing, no cancelling to avoid a charge. You pay once and we work your search
+            until you reach {pkg.quota} interviews.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {PACKAGES.map((pkg) => (
-            <Card
-              key={pkg.id}
-              className={cx('flex flex-col p-6 sm:p-7', pkg.featured && '!shadow-[0_0_0_2px_#111110,0_8px_24px_-8px_rgb(17_17_16/0.18)]')}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-[15px] font-semibold text-ink">{pkg.name}</h3>
-                {pkg.featured && <Badge tone="accent">{pkg.badge}</Badge>}
-              </div>
-              <p className="mt-5 flex items-baseline gap-1.5">
-                <span className="display tabular text-[40px] font-semibold leading-none text-ink">${pkg.price}</span>
-                <span className="text-[13.5px] text-ink-2">one-time</span>
-              </p>
-              <p className="mt-4 flex items-center gap-2 text-[14px] font-medium text-ink">
-                <Check className="size-4 text-accent-ink" strokeWidth={2} />
-                {pkg.quota} guaranteed interviews
-              </p>
-              <p className="mt-2 flex-1 text-[14px] leading-relaxed text-ink-2">{pkg.description}</p>
-              <Button
-                variant={pkg.featured ? 'primary' : 'secondary'}
-                size="lg"
-                to={ROUTES.accelerator}
-                state={{ anchor: 'accelerator-funnel', packageId: pkg.id }}
-                className="mt-7 w-full"
-              >
-                Choose {pkg.name}
+        <Card className="grid overflow-hidden !shadow-[0_0_0_2px_#111110,0_8px_24px_-8px_rgb(17_17_16/0.18)] md:grid-cols-[1fr_1.15fr]">
+          <div className="flex flex-col p-7 sm:p-9">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-[15px] font-semibold text-ink">{pkg.name}</h3>
+              <Badge tone="accent">{pkg.badge}</Badge>
+            </div>
+            <p className="mt-6 flex items-baseline gap-1.5">
+              <span className="display tabular text-[48px] font-semibold leading-none text-ink">{formatPrice(pkg.price)}</span>
+              <span className="text-[14px] text-ink-2">one-time</span>
+            </p>
+            <p className="mt-4 text-[14.5px] leading-relaxed text-ink-2">{pkg.description}</p>
+            <div className="mt-auto pt-8">
+              <Button variant="primary" size="lg" to={ROUTES.accelerator} state={FUNNEL} className="w-full">
+                Start my job search <ArrowRight />
               </Button>
-            </Card>
-          ))}
-        </div>
+              <p className="mt-3 text-center text-[13px] text-ink-2">Free to sign up. Pay after your assessment.</p>
+            </div>
+          </div>
+          <ul className="space-y-3.5 border-t border-line bg-subtle/60 p-7 text-[14.5px] text-ink sm:p-9 md:border-l md:border-t-0">
+            {pkg.features.map((f) => (
+              <li key={f} className="flex items-start gap-3">
+                <Check className="mt-0.5 size-4 text-accent-ink" strokeWidth={2} />
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
       </div>
     </section>
   );
@@ -470,71 +469,32 @@ function Packages() {
 /* ------------------------------------------------------------------ */
 /* FAQ + closing CTA                                                   */
 /* ------------------------------------------------------------------ */
-function FaqItem({ question, children }) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
-  return (
-    <div>
-      <h3>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setOpen((o) => !o)}
-          className="group flex w-full items-center justify-between gap-6 rounded-md py-5 text-left text-[15px] font-medium text-ink"
-        >
-          <span>{question}</span>
-          <span
-            className={cx(
-              'inline-flex size-7 shrink-0 items-center justify-center rounded-full text-ink-2 transition-[transform,background-color,color] duration-200 ease-out group-hover:bg-ink/[0.05] group-hover:text-ink',
-              open && 'rotate-45',
-            )}
-          >
-            <Plus />
-          </span>
-        </button>
-      </h3>
-      <div
-        id={id}
-        role="region"
-        className={cx(
-          'grid transition-[grid-template-rows,opacity] duration-300 ease-out',
-          open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-        )}
-        inert={open ? undefined : true}
-      >
-        <div className="overflow-hidden">
-          <div className="max-w-2xl pb-5 pr-10 text-[14.5px] leading-relaxed text-ink-2">{children}</div>
-        </div>
-      </div>
-    </div>
-  );
-}
+const HOME_FAQ = [
+  [
+    'What happens right after I apply?',
+    'Creating your account and the career assessment are free. Once you enroll, a Resume Specialist revamps and ATS-optimises your resume within 2 business days, and your dedicated specialist starts applying every weekday.',
+  ],
+  [
+    'How do I track applications and interview invites?',
+    'Every client gets live access to the JobShow Client Portal. It logs each application, employer response, confirmed interview, prep brief and post-interview debrief.',
+  ],
+  [
+    'What if I don’t reach three interviews?',
+    'We keep applying for you until you reach three interviews. There is no subscription and nothing renews.',
+  ],
+];
 
 function Faq() {
   return (
     <section className="border-t border-line px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-3xl">
         <h2 className="display mb-10 text-center text-[30px] font-semibold text-ink sm:text-[40px]">Common questions</h2>
-
-        <div className="divide-y divide-line border-y border-line">
-          <FaqItem question="What happens right after I apply?">
-            Your profile goes straight into our Client Management System. Within 24 hours a dedicated Job Specialist is
-            assigned to finish your ATS resume revamp and start daily targeted applications.
-          </FaqItem>
-          <FaqItem question="How do I track applications and interview invites?">
-            Every client gets live access to the JobShow Client Portal. It logs each application, employer response,
-            confirmed interview, prep brief and post-interview debrief.
-          </FaqItem>
-          <FaqItem question="What if I don’t reach my guaranteed interviews?">
-            Your specialist keeps applying, free of charge, until your package’s interview quota is met.
-          </FaqItem>
-        </div>
+        <FaqList items={HOME_FAQ} />
 
         <div className="mt-20 rounded-2xl bg-surface px-6 py-12 text-center shadow-card sm:px-12">
           <h2 className="display text-[26px] font-semibold text-ink sm:text-[34px]">Ready to hand off your job search?</h2>
           <p className="mx-auto mt-2 max-w-md text-[15px] text-ink-2">
-            Applying takes about three minutes. Your specialist starts within a day.
+            Sign up in two minutes. Your account and career assessment are free.
           </p>
           <Button variant="primary" size="lg" to={ROUTES.accelerator} state={FUNNEL} className="mt-7">
             Apply for the Accelerator <ArrowRight />

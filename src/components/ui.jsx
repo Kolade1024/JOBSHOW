@@ -41,10 +41,17 @@ export const buttonClass = ({ variant = 'secondary', size = 'md', iconOnly = fal
  * Icon buttons need an aria-label.
  */
 export const Button = forwardRef(function Button(
-  { variant, size, iconOnly, className, to, state, type = 'button', children, ...rest },
+  { variant, size, iconOnly, className, to, state, href, type = 'button', children, ...rest },
   ref,
 ) {
   const cls = buttonClass({ variant, size, iconOnly, className });
+  if (href !== undefined) {
+    return (
+      <a ref={ref} href={href} className={cls} {...rest}>
+        {children}
+      </a>
+    );
+  }
   if (to !== undefined) {
     return (
       <Link ref={ref} to={to} state={state} className={cls} {...rest}>

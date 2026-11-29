@@ -1,0 +1,60 @@
+/** Blog posts migrated from jobshowint.com/articles. */
+export const ARTICLES = [
+  {
+    slug: 'if-youre-fired-today-what-next',
+    title: 'If You’re Fired Today: What Next?',
+    excerpt: 'Step-by-step actions to regain control after job loss, protect your finances and position yourself for your next opportunity.',
+    date: 'Jan 7, 2026',
+    readTime: '5 min read',
+    quote: 'The best time to build a side hustle is when you still have a job, because tomorrow is not a promise, but preparation is a choice.',
+    body: [
+      'Most people only think about backup plans after they lose a job. By then, panic replaces strategy and survival replaces vision. The smarter move is to build an entrepreneurial mindset before anything goes wrong, because tomorrow is not promised, and no job is guaranteed.',
+      'Employment can provide stability, but it should never create dependency. Layoffs, restructuring, leadership changes, health issues or economic shifts can end a job overnight, even when you’re performing well. That reality is not meant to scare you; it’s meant to wake you up. Security does not come from a single paycheck. It comes from options.',
+      'An entrepreneurial mindset starts with ownership. Whether you are an employee, contractor or manager, you must think like someone who controls their future. That means developing skills that are transferable, monetisable and valuable beyond your current role. Writing, consulting, coaching, selling, teaching, creating digital products, freelancing or building a small service business are all ways to create income streams while still employed.',
+      'Starting a side hustle is not betrayal; it is preparation. Many people wait for permission, perfect timing or a crisis before they begin. But the best time to start something small is when your bills are paid and your mind is clear. A side hustle built slowly and ethically while employed can grow into leverage, confidence and freedom.',
+      'This mindset also changes how you show up at work. When you are not desperate for a paycheck, you perform better, negotiate better and make smarter decisions. You stop tolerating environments that drain your health, values or dignity because you know you have alternatives. Entrepreneurship doesn’t always mean quitting your job; sometimes it simply means refusing to be trapped.',
+      'Preparation also means building visibility. Grow your network, build your personal brand, document your skills and let people know what you can do beyond your job title. Opportunities often come from relationships and reputation long before they come from résumés.',
+      'Most importantly, understand this truth: income is temporary, skills are permanent. Companies change, markets shift and roles disappear, but the ability to create value will always pay you back. When you start something on the side, you’re not chasing money; you’re building resilience.',
+      'Waiting until you’re fired to think about entrepreneurship is like buying insurance after an accident. The goal is not fear, it’s freedom. Start something while you’re employed. Learn, test, fail small and grow quietly. Because when life changes suddenly, and it often does, you won’t be starting from zero.',
+    ],
+  },
+  {
+    slug: 'how-to-change-a-career-at-age-45',
+    title: 'How to Change a Career at Age 45',
+    excerpt: 'A realistic guide to switching careers mid-life, identifying transferable skills and confidently starting a new chapter.',
+    date: 'Jan 7, 2026',
+    readTime: '6 min read',
+    quote: 'Changing careers at 45 is not a setback; it is a reset powered by wisdom, clarity and lived experience.',
+    body: [
+      'Changing a career at age 45 can feel intimidating, but it is more common and achievable than many people realise. At this stage of life, you are not starting from zero; you are starting from experience. The skills, discipline and self-awareness you have built over decades are powerful assets that younger workers are still developing.',
+      'The first step is shifting your mindset from fear to strategy. Many people believe age is a disadvantage, but employers value maturity, reliability and problem-solving ability. Instead of asking, “Am I too old to change careers?” ask, “How can my experience solve real problems in a new field?” This shift sets the foundation for confident decision-making.',
+      'Next, take inventory of your transferable skills. Leadership, communication, customer service, budgeting, project coordination and conflict resolution apply across industries. Write down what you do well, how you’ve added value in past roles and which tasks energise you most. Career change is easier when you build on strengths instead of abandoning them.',
+      'Research comes next. Identify industries that are growing, flexible or open to nontraditional backgrounds, such as project management, operations, training, sales, customer success, remote services or entrepreneurship. Look for roles where experience matters more than age and where learning on the job is encouraged.',
+      'Upskilling is another critical step, but it does not require going back to school for years. Short courses, certifications, online programs and hands-on projects can bridge skill gaps quickly. Focus on practical skills employers demand, not just credentials that look impressive on paper.',
+      'Networking becomes especially important at this stage. Many midlife career changes happen through conversations, referrals and relationships rather than online applications. Talk to people already working in your target field, ask questions and let others know what direction you are moving toward. Visibility creates opportunity.',
+      'You must also be prepared to start strategically, not emotionally. Some career changes involve lateral moves, contract work or temporary pay adjustments. This does not mean failure; it means positioning yourself for long-term growth. A short-term step back can lead to a stronger, more sustainable future.',
+      'Most importantly, remember that purpose evolves. What mattered at 25 may not matter at 45, and that is normal. Career change at this age is often about alignment, impact and quality of life, not just income.',
+      'Changing careers at 45 is not a setback; it is a reset powered by wisdom, clarity and lived experience. When experience meets intention, reinvention becomes possible, practical and deeply fulfilling.',
+    ],
+  },
+  {
+    slug: 'how-to-get-a-remote-us-job-from-outside-the-united-states',
+    title: 'How to Get a Remote U.S. Job from Outside the United States',
+    excerpt: 'How international professionals can land U.S.-based remote roles, navigate hiring platforms and stand out to global employers.',
+    date: 'Jan 7, 2026',
+    readTime: '7 min read',
+    quote: 'Getting a remote U.S. job from outside the country isn’t about where you live. It’s about how well you position your skills, communicate your value and prove you can deliver results independently.',
+    body: [
+      'The rise of remote work has opened doors for professionals around the world to access U.S.-based job opportunities without relocating. While the opportunity is real, landing a remote U.S. job from outside the country requires strategy, clarity and preparation. Many qualified candidates apply daily but are rejected, not because they lack skills, but because they don’t understand how U.S. employers hire remote talent.',
+      'The first step is understanding what “remote U.S. job” really means. Some companies say “remote” but still require candidates to be physically located in the United States for tax, compliance or security reasons. Focus on roles that clearly state “Worldwide,” “Global Remote,” “International Applicants Welcome” or “Remote (Outside U.S. Allowed).” Read job descriptions carefully; never assume remote means global.',
+      'Next, position yourself for the U.S. job market. Your résumé must follow U.S. standards: concise (1 to 2 pages), results-focused and written in clear American English. Avoid long personal summaries, photos or unrelated details. Highlight measurable achievements, the tools you’ve used and the problems you’ve solved. Employers care less about where you live and more about whether you can deliver results independently.',
+      'Another key factor is time zone alignment and communication. U.S. employers prioritise candidates who can overlap with their working hours and communicate clearly in meetings, emails and project updates. If your time zone differs, address it directly in your cover letter by stating your availability and flexibility.',
+      'You must also understand payment and legal structures. Many U.S. companies hire international remote workers as independent contractors rather than employees. Be prepared to work through platforms like Deel, Remote.com, Payoneer, Wise or direct invoicing. Knowing this upfront makes you appear professional and ready.',
+      'Networking is another powerful but overlooked strategy. Instead of applying blindly, connect with recruiters, hiring managers and professionals on LinkedIn. Engage with their content, send thoughtful messages and express interest in their company’s remote culture. Referrals significantly increase your chances of getting interviews, especially for international applicants.',
+      'Finally, prove you can work remotely before you’re hired. Build a strong online presence: LinkedIn, portfolio websites, GitHub, Notion pages or case studies showing your work. Employers want evidence that you can manage tasks, meet deadlines and work independently without supervision.',
+      'Getting a remote U.S. job from outside the U.S. is not about luck; it’s about positioning. When your résumé, communication, availability and mindset align with U.S. employer expectations, your location becomes a detail, not a barrier.',
+    ],
+  },
+];
+
+export const getArticle = (slug) => ARTICLES.find((a) => a.slug === slug);
